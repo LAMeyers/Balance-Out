@@ -10,6 +10,7 @@ const form = document.getElementById('transaction-form');
 const descriptionInput = document.getElementById('description');
 const amountInput = document.getElementById('amount');
 const typeInput = document.getElementById('type');
+const necessityInput = document.getElementById('necessity');
 
 // Update UI with transactions
 function updateUI() {
@@ -37,6 +38,14 @@ function updateUI() {
       const text = document.createElement('span');
       text.textContent = `${t.description}: $${t.amount.toFixed(2)} (${t.type})`;
 
+      // Transactions added before tags existed have no necessity, so show no tag
+      if (t.necessity) {
+        const tag = document.createElement('span');
+        tag.className = `tag ${t.necessity}`;
+        tag.textContent = t.necessity === 'necessary' ? 'Necessary' : 'Unnecessary';
+        text.append(' ', tag);
+      }
+
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className = 'delete-btn';
@@ -61,7 +70,8 @@ function addTransaction(e) {
     id: Date.now(), // Simple unique ID
     description: descriptionInput.value,
     amount: parseFloat(amountInput.value),
-    type: typeInput.value
+    type: typeInput.value,
+    necessity: necessityInput.value
   };
 
   if (transaction.description.trim() && transaction.amount > 0) {

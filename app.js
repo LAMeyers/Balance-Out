@@ -11,13 +11,6 @@ const descriptionInput = document.getElementById('description');
 const amountInput = document.getElementById('amount');
 const typeInput = document.getElementById('type');
 const necessityInput = document.getElementById('necessity');
-const necessaryEl = document.getElementById('necessary');
-const unnecessaryEl = document.getElementById('unnecessary');
-
-// Necessary/unnecessary only applies to expenses, so only show it for those
-function updateNecessityVisibility() {
-  necessityInput.hidden = typeInput.value !== 'expense';
-}
 
 // Update UI with transactions
 function updateUI() {
@@ -29,19 +22,11 @@ function updateUI() {
     .filter(t => t.type === 'expense')
     .reduce((sum, t) => sum + t.amount, 0);
   const balance = income - expense;
-  const necessary = transactions
-    .filter(t => t.type === 'expense' && t.necessity === 'necessary')
-    .reduce((sum, t) => sum + t.amount, 0);
-  const unnecessary = transactions
-    .filter(t => t.type === 'expense' && t.necessity === 'unnecessary')
-    .reduce((sum, t) => sum + t.amount, 0);
 
   // Update DOM
   balanceEl.textContent = balance.toFixed(2);
   incomeEl.textContent = income.toFixed(2);
   expenseEl.textContent = expense.toFixed(2);
-  necessaryEl.textContent = necessary.toFixed(2);
-  unnecessaryEl.textContent = unnecessary.toFixed(2);
 
   // Render transaction list. textContent keeps descriptions as plain text,
   // so typed HTML is shown as-is instead of being run by the browser.
@@ -53,8 +38,8 @@ function updateUI() {
       const text = document.createElement('span');
       text.textContent = `${t.description}: $${t.amount.toFixed(2)} (${t.type})`;
 
-      // Expenses added before tags existed have no necessity, so show no tag
-      if (t.type === 'expense' && t.necessity) {
+      // Transactions added before tags existed have no necessity, so show no tag
+      if (t.necessity) {
         const tag = document.createElement('span');
         tag.className = `tag ${t.necessity}`;
         tag.textContent = t.necessity === 'necessary' ? 'Necessary' : 'Unnecessary';
@@ -85,17 +70,14 @@ function addTransaction(e) {
     id: Date.now(), // Simple unique ID
     description: descriptionInput.value,
     amount: parseFloat(amountInput.value),
-    type: typeInput.value
+    type: typeInput.value,
+    necessity: necessityInput.value
   };
-  if (transaction.type === 'expense') {
-    transaction.necessity = necessityInput.value;
-  }
 
   if (transaction.description.trim() && transaction.amount > 0) {
     transactions.push(transaction);
     updateUI();
     form.reset(); // Clear form
-    updateNecessityVisibility();
   } else {
     alert('Please enter valid description and amount.');
   }
@@ -112,8 +94,6 @@ function deleteTransaction(id) {
 
 // Event listeners
 form.addEventListener('submit', addTransaction);
-typeInput.addEventListener('change', updateNecessityVisibility);
 
 // Initial render
-updateNecessityVisibility();
 updateUI();

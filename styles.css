@@ -55,10 +55,7 @@ li {
 }
 .expense {
   background-color: #f8d7da;
-}.necessity-summary {
-  color: #555;
-}
-.tag {
+}.tag {
   display: inline-block;
   margin-left: 6px;
   padding: 2px 8px;

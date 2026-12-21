@@ -12,7 +12,6 @@
     <div class="balance">
       <h2>Balance: $<span id="balance">0.00</span></h2>
       <p>Income: $<span id="income">0.00</span> | Expense: $<span id="expense">0.00</span></p>
-      <p class="necessity-summary">Necessary: $<span id="necessary">0.00</span> | Unnecessary: $<span id="unnecessary">0.00</span></p>
     </div>
     <form id="transaction-form">
       <input type="text" id="description" placeholder="Enter description..." required>
@@ -21,7 +20,7 @@
         <option value="income">Income</option>
         <option value="expense">Expense</option>
       </select>
-      <select id="necessity" aria-label="Necessary or unnecessary" hidden>
+      <select id="necessity" aria-label="Necessary or unnecessary">
         <option value="necessary">Necessary</option>
         <option value="unnecessary">Unnecessary</option>
       </select>

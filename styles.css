@@ -1,61 +1,111 @@
+/* Colors: navy blue with a gold accent */
+:root {
+  --navy: #1b2a4a;
+  --navy-light: #2c4170;
+  --gold: #f2b134;
+  --gold-dark: #d99a1e;
+  --page: #eef2f8;
+  --text: #1f2937;
+}
+
 body {
   font-family: Arial, sans-serif;
   max-width: 600px;
   margin: 0 auto;
   padding: 20px;
+  background-color: var(--page);
+  color: var(--text);
 }
 .container {
   text-align: center;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(27, 42, 74, 0.15);
+  padding-bottom: 20px;
+}
+h1 {
+  margin: 0 0 20px;
+  padding: 20px;
+  background-color: var(--navy);
+  color: white;
+  border-bottom: 4px solid var(--gold);
+}
+h2, h3 {
+  color: var(--navy);
 }
 .balance {
-  margin-bottom: 20px;
+  margin: 0 20px 20px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f5f7fb;
 }
 form {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin: 0 20px 20px;
 }
 input, select, button {
   padding: 10px;
   font-size: 16px;
+  border-radius: 6px;
+}
+input, select {
+  border: 1px solid #b8c2d6;
+  background-color: white;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--navy);
 }
 button {
-  background-color: #28a745;
-  color: white;
+  background-color: var(--gold);
+  color: var(--navy);
+  font-weight: bold;
   border: none;
   cursor: pointer;
 }
 button:hover {
-  background-color: #218838;
+  background-color: var(--gold-dark);
 }
 ul {
   list-style: none;
-  padding: 0;
+  padding: 0 20px;
+  margin: 0;
 }
 li {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  margin: 5px 0;
-  border: 1px solid #ddd;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #dde3ee;
+}
+li > span {
+  text-align: left;
 }
 .delete-btn {
   padding: 4px 10px;
   font-size: 14px;
+  font-weight: normal;
   background-color: #dc3545;
+  color: white;
 }
 .delete-btn:hover {
   background-color: #c82333;
 }
 .income {
-  background-color: #d4edda;
+  background-color: #e3f4e8;
+  border-left: 5px solid #28a745;
 }
 .expense {
-  background-color: #f8d7da;
-}.tag {
+  background-color: #fbe6e8;
+  border-left: 5px solid #dc3545;
+}
+.tag {
   display: inline-block;
   margin-left: 6px;
   padding: 2px 8px;
@@ -64,11 +114,8 @@ li {
   color: white;
 }
 .tag.necessary {
-  background-color: #007bff;
+  background-color: var(--navy-light);
 }
 .tag.unnecessary {
-  background-color: #fd7e14;
-}
-li > span {
-  text-align: left;
+  background-color: #e07b00;
 }

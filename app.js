@@ -27,14 +27,16 @@ function updateUI() {
   incomeEl.textContent = income.toFixed(2);
   expenseEl.textContent = expense.toFixed(2);
 
-  // Render transaction list
-  transactionListEl.innerHTML = transactions
-    .map(t => `
-      <li class="${t.type}">
-        ${t.description}: $${t.amount.toFixed(2)} (${t.type})
-      </li>
-    `)
-    .join('');
+  // Render transaction list. textContent keeps descriptions as plain text,
+  // so typed HTML is shown as-is instead of being run by the browser.
+  transactionListEl.replaceChildren(
+    ...transactions.map(t => {
+      const li = document.createElement('li');
+      li.className = t.type === 'expense' ? 'expense' : 'income';
+      li.textContent = `${t.description}: $${t.amount.toFixed(2)} (${t.type})`;
+      return li;
+    })
+  );
 
   // Save to localStorage
   localStorage.setItem('transactions', JSON.stringify(transactions));

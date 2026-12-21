@@ -33,7 +33,18 @@ function updateUI() {
     ...transactions.map(t => {
       const li = document.createElement('li');
       li.className = t.type === 'expense' ? 'expense' : 'income';
-      li.textContent = `${t.description}: $${t.amount.toFixed(2)} (${t.type})`;
+
+      const text = document.createElement('span');
+      text.textContent = `${t.description}: $${t.amount.toFixed(2)} (${t.type})`;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.setAttribute('aria-label', `Delete ${t.description}`);
+      deleteBtn.addEventListener('click', () => deleteTransaction(t.id));
+
+      li.append(text, deleteBtn);
       return li;
     })
   );
@@ -60,6 +71,15 @@ function addTransaction(e) {
   } else {
     alert('Please enter valid description and amount.');
   }
+}
+
+// Remove one transaction, after the user confirms
+function deleteTransaction(id) {
+  const transaction = transactions.find(t => t.id === id);
+  if (!transaction) return;
+  if (!confirm(`Delete "${transaction.description}"?`)) return;
+  transactions = transactions.filter(t => t.id !== id);
+  updateUI();
 }
 
 // Event listeners

@@ -35,9 +35,18 @@ ul {
 li {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 10px;
   margin: 5px 0;
   border: 1px solid #ddd;
+}
+.delete-btn {
+  padding: 4px 10px;
+  font-size: 14px;
+  background-color: #dc3545;
+}
+.delete-btn:hover {
+  background-color: #c82333;
 }
 .income {
   background-color: #d4edda;
